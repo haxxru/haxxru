@@ -38,7 +38,7 @@
 `1인 풀스택` `대형 방송 발표에 사용` · 최대 동시 접속 **3,507명** · 30일 방문자 **74,870명**
 
 - SSE를 변경분만 보내는 델타 전송으로 바꿔 **트래픽 90% 절감**
-- Supabase → Vercel KV → 로컬 스냅샷 **3단 폴백**으로 외부 장애에도 발표 유지
+- Supabase - Vercel KV - 로컬 스냅샷 **3단 폴백**으로 외부 장애에도 발표 유지
 
 <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"> <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"> <img src="https://img.shields.io/badge/SSE-FF6F00?style=flat-square"> <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white"> <img src="https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white">
 
@@ -52,10 +52,10 @@
 
 **담당** 회원 인증 · 구인/제안 · 커뮤니티 · CI/CD · AWS 배포
 
-- 🔑 **인증 기반을 1주 차에 완성** — JWT · 이메일 인증 · Google/Kakao OAuth2를 하나의 JWT 흐름으로 통합해, 팀원 3명이 개발 기간 내내 인증 때문에 막힌 적이 없었습니다
-- ♻️ **Refresh Token 회전** — Redis에 회원별 토큰을 두고 재발급마다 교체해 기존 토큰 재사용을 차단했습니다
-- 🚀 **CI/CD 구축** — GitHub Actions에서 MySQL · Redis로 통합 테스트를 돌리고, Docker 이미지로 EC2에 배포했습니다. 멀티 스테이지 빌드로 이미지를 약 300MB 줄여 t2.micro에서도 안정적으로 운영했습니다
-- 🔒 **HTTPS 배포 문제 해결** — Mixed Content를 Caddy 리버스 프록시와 Let's Encrypt 자동 발급으로 해결했습니다
+- 🔑 **인증 기반을 1주 차에 완성** - JWT · 이메일 인증 · Google/Kakao OAuth2를 하나의 JWT 흐름으로 통합해, 팀원 3명이 개발 기간 내내 인증 때문에 막힌 적이 없었습니다
+- ♻️ **Refresh Token 회전** - Redis에 회원별 토큰을 두고 재발급마다 교체해 기존 토큰 재사용을 차단했습니다
+- 🚀 **CI/CD 구축** - GitHub Actions에서 MySQL · Redis로 통합 테스트를 돌리고, Docker 이미지로 EC2에 배포했습니다. 멀티 스테이지 빌드로 이미지를 약 300MB 줄여 t2.micro에서도 안정적으로 운영했습니다
+- 🔒 **HTTPS 배포 문제 해결** - Mixed Content를 Caddy 리버스 프록시와 Let's Encrypt 자동 발급으로 해결했습니다
 
 <img src="https://img.shields.io/badge/Java_21-007396?style=flat-square&logo=openjdk&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=flat-square&logo=springboot&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white"> <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white"> <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white">
 
@@ -63,16 +63,16 @@
 
 <br>
 
-### 🃏 Pokade — 포켓몬 카드 실거래 시세 조회와 안전 거래 플랫폼
+### 🃏 Pokade - 포켓몬 카드 실거래 시세 조회와 안전 거래 플랫폼
 
 `2026.07 – 2026.08` `팀 프로젝트` `데브코스 백엔드 파이널`
 
 **담당** 매물 · 거래 도메인, 거래 상태 흐름, 결제 · 정산, 관리자 신고 · 검수 · 배송
 
-- 🔄 **거래 상태 흐름 설계** — `ACTIVE → TRADING → 발송 → 검수 → 배송 → SOLD · 정산`까지 상태 전이를 규칙으로 관리했습니다
-- 🛡 **중복 구매 방지** — `ACTIVE`인 매물만 `TRADING`으로 바꾸는 조건부 UPDATE로 동시 구매 시 선점을 하나만 허용하고, 선점에 실패하면 결제를 즉시 취소해 구매자 손해가 남지 않게 했습니다
-- 💰 **정산 정합성** — 구매확정 시 결제 · 포인트 정산 · 매물 상태를 함께 처리해 데이터가 서로 다른 상태를 가리키지 않게 했습니다
-- ⏰ **장기 미체결 매물 관리** — 30일 가격 조정 알림, 60일 자동 만료 배치를 만들되 거래 중인 매물은 건드리지 않게 했습니다
+- 🔄 **거래 상태 흐름 설계** - `ACTIVE → TRADING → 발송 → 검수 → 배송 → SOLD · 정산`까지 상태 전이를 규칙으로 관리했습니다
+- 🛡 **중복 구매 방지** - `ACTIVE`인 매물만 `TRADING`으로 바꾸는 조건부 UPDATE로 동시 구매 시 선점을 하나만 허용하고, 선점에 실패하면 결제를 즉시 취소해 구매자 손해가 남지 않게 했습니다
+- 💰 **정산 정합성** - 구매확정 시 결제 · 포인트 정산 · 매물 상태를 함께 처리해 데이터가 서로 다른 상태를 가리키지 않게 했습니다
+- ⏰ **장기 미체결 매물 관리** - 30일 가격 조정 알림, 60일 자동 만료 배치를 만들되 거래 중인 매물은 건드리지 않게 했습니다
 
 <img src="https://img.shields.io/badge/Java_21-007396?style=flat-square&logo=openjdk&logoColor=white"> <img src="https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=flat-square&logo=springboot&logoColor=white"> <img src="https://img.shields.io/badge/JPA-59666C?style=flat-square&logo=hibernate&logoColor=white"> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"> <img src="https://img.shields.io/badge/Toss_Payments-0064FF?style=flat-square"> <img src="https://img.shields.io/badge/JUnit_·_Mockito-25A162?style=flat-square">
 
